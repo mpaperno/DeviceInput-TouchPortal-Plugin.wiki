@@ -23,10 +23,15 @@
   In addition to the actual devices found on the system, there are several "generic" choices added here for selecting devices, such as "All With Active Reports"
   and "First" and "Default" devices for common controller types (for example "First Gamepad" or "Default Joystick").
   "First" means the first connected device of a type as reported by the system, whereas "Default" devices can be specified by using the
-  _Set a Default Device For Type_ action (described below).
+  _Set a Default Device For Type_ action (described below).<br/>
+  There are also options to select device(s) based on a name match. This can be useful if the device isn't currently connected (can't be selected from the list) or for other custom purposes.<br/>
+  The available device actions are as follows:
   * `Toggle`, `Start` or `Stop` reporting for the chosen device.
   * `Refresh Report` to manually request an input report update for the chosen device.
   * `Clear Report Filter` clear any reporting filter set for the chosen device (see next action for details on filters).
+* `Device Control Actions (static version)` - This is a copy of the _Device Control Actions_ described above, but it does not list dynamically detected devices and doesn't update the list when devices are detected/removed.<br/>
+  This is a workaround for a Touch Portal issue with actions used in Global Events and Flows. These actions stop working when the list of device choices gets updated.<br/>
+  "Keyboard" and "Mouse" devices are included in the static list, and other devices can be selected by entering their name as a "match" expression or selecting one of the "First" or "Default" choices.
 * `Set Device Report Filter` - Set filter(s) for device reports. Filters enable limiting the amount of data sent to Touch Portal
   by only reporting the controls (buttons/axes/keys/etc) on that device that you're actually interested in.<br/>
   For example a joystick may have many buttons and several axes, but for usage in Touch Portal you may only need to know about a few particular button states.
